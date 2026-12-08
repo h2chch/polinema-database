@@ -114,4 +114,4 @@ Interesting cases built into the data:
 - 13 loans are still active, 4 of them overdue.
 - Reset token `demo-reset-token-003` stays valid for only 25 minutes after loading the data (reload the data before lesson 04 if needed).
 
-Next: [Lesson 01 - SELECT basics](01-select-basics.md)
+Previous: [Course overview](../README.md) | Next: [Lesson 01 - SELECT basics](01-select-basics.md)

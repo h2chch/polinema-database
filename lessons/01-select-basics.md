@@ -197,4 +197,4 @@ SELECT DISTINCT user_id FROM loans WHERE book_id = 1 ORDER BY user_id;
 
 </details>
 
-Next: [Lesson 02 - Functions and CASE](02-functions-and-case.md)
+Previous: [Lesson 00 - Getting started](00-getting-started.md) | Next: [Lesson 02 - Functions and CASE](02-functions-and-case.md)
