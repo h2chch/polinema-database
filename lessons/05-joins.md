@@ -70,7 +70,7 @@ JOIN authors a       ON a.author_id = ba.author_id
 ORDER BY b.title, ba.author_order;
 ```
 
-**Expected result:** 21 rows. _Matematika Wajib Kelas X_ and _Pemrograman Web dengan PHP dan MySQL_ appear twice (2 authors each). _Kamus Bahasa Indonesia Pelajar_ is **missing** because it has no author.
+**Expected result:** 21 rows. _Matematika Wajib Kelas X_ and _Pemrograman Web dengan PHP dan MariaDB_ appear twice (2 authors each). _Kamus Bahasa Indonesia Pelajar_ is **missing** because it has no author.
 
 ## Step 4 - LEFT JOIN
 

@@ -7,7 +7,7 @@ USE ebook_lending;
 ```
 
 > [!IMPORTANT]
-> Every example runs inside `START TRANSACTION; ... ROLLBACK;`. Run each block **as a whole** (select all lines, `Ctrl+Shift+Enter` in Workbench, or paste the whole block in the CLI). The `ROLLBACK` undoes the change, so your sample data stays the same for the next lessons.
+> Examples that change data use `START TRANSACTION; ... ROLLBACK;`, except for the statements that fail on purpose. Run each transaction block **as a whole**, using your GUI client's execute-script command or pasting the whole block in the CLI. The `ROLLBACK` undoes the change, so your sample data stays the same for the next lessons.
 
 > [!NOTE]
 > MariaDB's optional _safe update mode_ rejects `UPDATE`/`DELETE` statements whose `WHERE` does not use a key column. Steps 1-4 turn it off for the session; Step 5 turns it on and shows how it protects deletes.

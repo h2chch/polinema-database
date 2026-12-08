@@ -35,7 +35,7 @@ The JWT is **stateless**: the API signs it and the client keeps it. The database
 
 ## Step 1 - Prepared statements
 
-This is what database drivers (PHP PDO, Node `mysql2`, Java JDBC, .NET `MySqlConnector`) do for you when you use `?` placeholders.
+This is what database drivers (such as MariaDB Connector/Node.js and MariaDB Connector/J) do for you when you use `?` placeholders.
 
 ```sql
 PREPARE find_user FROM

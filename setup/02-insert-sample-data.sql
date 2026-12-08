@@ -102,7 +102,7 @@ INSERT INTO books (book_id, isbn, title, category_id, publisher_id, published_ye
     ( 7, '978-0-0000-0007-7', 'Matematika Peminatan Kelas XII',        3, 2, 2021, 'Indonesian', 298, 'PDF',  3),
     ( 8, '978-0-0000-0008-8', 'Sejarah Indonesia Modern',              4, 1, 2008, 'Indonesian', 410, 'PDF',  2),
     ( 9, '978-0-0000-0009-9', 'Belajar Python untuk Pemula',           9, 3, 2022, 'Indonesian', 240, 'PDF',  4),
-    (10, '978-0-0000-0010-5', 'Pemrograman Web dengan PHP dan MySQL',  9, 3, 2021, 'Indonesian', 366, 'PDF',  3),
+    (10, '978-0-0000-0010-5', 'Pemrograman Web dengan PHP dan MariaDB', 9, 3, 2021, 'Indonesian', 366, 'PDF',  3),
     (11, '978-0-0000-0011-6', 'Learning SQL',                          9, 4, 2020, 'English',    380, 'EPUB', 2),
     (12, '978-0-0000-0012-7', 'Python Crash Course',                   9, 5, 2019, 'English',    544, 'EPUB', 2),
     (13, '978-0-0000-0013-8', 'Animal Farm',                           1, 6, 1945, 'English',    112, 'EPUB', 2),

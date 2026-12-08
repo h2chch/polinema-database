@@ -75,7 +75,7 @@ SELECT status, COUNT(*) FROM v_loan_details GROUP BY status;
 
 A stored procedure is a named program stored in the database. Here it enforces all the lending rules from lesson 04 and returns a clear error message when a rule fails.
 
-`DELIMITER //` temporarily changes the statement terminator so the `;` characters inside the procedure body do not end the `CREATE PROCEDURE` statement too early. Run this **whole block at once**: in Workbench, select everything and press `Ctrl+Shift+Enter`; in the CLI, paste it all.
+`DELIMITER //` temporarily changes the statement terminator so the `;` characters inside the procedure body do not end the `CREATE PROCEDURE` statement too early. Run this **whole block at once**, using your GUI client's execute-script command or pasting it all in the MariaDB CLI.
 
 ```sql
 DROP PROCEDURE IF EXISTS sp_borrow_book;
