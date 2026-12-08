@@ -133,7 +133,7 @@ SELECT title,
 FROM books;
 ```
 
-`IF(condition, then, else)` is MySQL shorthand for a two-way `CASE`.
+`IF(condition, then, else)` is MariaDB shorthand for a two-way `CASE`.
 
 > [!IMPORTANT]
 > Hashing is **not** done in SQL. The application hashes passwords (bcrypt or Argon2) and reset tokens (SHA-256) and sends only the resulting hash to the database, which stores it in `password_hash` / `reset_token`.

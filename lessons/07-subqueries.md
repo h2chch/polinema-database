@@ -170,7 +170,7 @@ WHERE page_count > ALL (SELECT page_count FROM books WHERE language = 'English')
 
 ## Step 8 - Subquery in UPDATE
 
-MySQL does not allow a subquery to read the same table you are updating (error 1093). Wrapping it in a derived table works around this.
+The derived table first identifies fully borrowed books, then the outer `UPDATE` changes those books.
 
 ```sql
 START TRANSACTION;

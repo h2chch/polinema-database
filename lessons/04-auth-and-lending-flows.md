@@ -4,7 +4,7 @@
 
 ```sql
 USE ebook_lending;
-SET SQL_SAFE_UPDATES = 0;   -- Workbench only, see lesson 03
+SET SQL_SAFE_UPDATES = 0;   -- see lesson 03
 ```
 
 In this lesson `@variables` play the role of the API's input parameters.
@@ -16,7 +16,7 @@ In this lesson `@variables` play the role of the API's input parameters.
 sequenceDiagram
     participant C as Client
     participant A as API
-    participant D as MySQL
+    participant D as MariaDB
     C->>A: POST /auth/login (email, password)
     A->>D: SELECT user + password_hash by email
     A->>A: bcrypt.verify(password, password_hash)

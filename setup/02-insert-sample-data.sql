@@ -126,41 +126,47 @@ INSERT INTO book_authors (book_id, author_id, author_order) VALUES
 -- loans
 -- Each row: who, which book, borrowed N days ago, returned M days ago
 -- (NULL = still borrowed). Every loan lasts 14 days.
--- This is an INSERT ... SELECT over a VALUES table (MySQL 8.0.19+).
 -- ---------------------------------------------------------------------
+CREATE TEMPORARY TABLE sample_loans (
+    user_id INT UNSIGNED NOT NULL,
+    book_id INT UNSIGNED NOT NULL,
+    borrowed_days_ago INT NOT NULL,
+    returned_days_ago INT NULL
+);
+
+INSERT INTO sample_loans (user_id, book_id, borrowed_days_ago, returned_days_ago) VALUES
+    ( 7,  1, 178, 165), ( 8, 13, 176, 160), ( 3,  4, 175, 150),
+    (12,  9, 172, 162), ( 9,  1, 170, 158), (10,  6, 168, 155),
+    ( 4,  8, 165, 150), (13, 11, 160, 140), (14,  2, 158, 146),
+    (15,  3, 150, 139), ( 7,  9, 145, 133), (16, 12, 142, 130),
+    ( 5, 10, 140, 125), (17, 14, 138, 120), (11, 15, 135, 124),
+    ( 1, 11, 130, 110), ( 8,  1, 128, 115), (12, 10, 120, 108),
+    (18,  7, 118, 100), ( 9, 13, 115, 104), ( 6, 18, 112,  95),
+    (10,  4, 108,  96), (14,  9, 100,  88), ( 7, 19,  98,  86),
+    (13,  6,  95,  85), ( 3, 12,  92,  70), (15,  2,  90,  80),
+    (16, 11,  85,  64), (20,  1,  82,  70), ( 8,  3,  80,  69),
+    (17,  5,  75,  60), (11, 14,  70,  59), (12,  9,  65,  52),
+    ( 4,  6,  60,  45), ( 9, 19,  58,  47), (18, 10,  55,  40),
+    ( 7, 11,  50,  38), ( 2, 15,  45,  30), (14,  1,  40,  28),
+    (10, 13,  35,  22), (13,  4,  30,  18), ( 5,  9,  28,  10),
+    (15, 12,  25,  12),
+    ( 6,  4,  25, NULL), ( 7,  2,  20, NULL), ( 8,  9,  18, NULL),
+    (16,  3,  16, NULL), ( 3,  7,  12, NULL), (12,  1,  10, NULL),
+    (14, 10,   8, NULL), ( 4, 11,   6, NULL), ( 9, 14,   5, NULL),
+    ( 7, 11,   4, NULL), (17,  1,   3, NULL), (11,  6,   2, NULL),
+    (18, 13,   1, NULL);
+
 INSERT INTO loans (user_id, book_id, borrowed_at, due_at, returned_at)
 SELECT v.user_id,
        v.book_id,
        @now - INTERVAL v.borrowed_days_ago DAY,
        @now - INTERVAL v.borrowed_days_ago DAY + INTERVAL 14 DAY,
        @now - INTERVAL v.returned_days_ago DAY      -- NULL stays NULL
-FROM (
-    VALUES
-    -- returned loans (history)
-    ROW( 7,  1, 178, 165), ROW( 8, 13, 176, 160), ROW( 3,  4, 175, 150),
-    ROW(12,  9, 172, 162), ROW( 9,  1, 170, 158), ROW(10,  6, 168, 155),
-    ROW( 4,  8, 165, 150), ROW(13, 11, 160, 140), ROW(14,  2, 158, 146),
-    ROW(15,  3, 150, 139), ROW( 7,  9, 145, 133), ROW(16, 12, 142, 130),
-    ROW( 5, 10, 140, 125), ROW(17, 14, 138, 120), ROW(11, 15, 135, 124),
-    ROW( 1, 11, 130, 110), ROW( 8,  1, 128, 115), ROW(12, 10, 120, 108),
-    ROW(18,  7, 118, 100), ROW( 9, 13, 115, 104), ROW( 6, 18, 112,  95),
-    ROW(10,  4, 108,  96), ROW(14,  9, 100,  88), ROW( 7, 19,  98,  86),
-    ROW(13,  6,  95,  85), ROW( 3, 12,  92,  70), ROW(15,  2,  90,  80),
-    ROW(16, 11,  85,  64), ROW(20,  1,  82,  70), ROW( 8,  3,  80,  69),
-    ROW(17,  5,  75,  60), ROW(11, 14,  70,  59), ROW(12,  9,  65,  52),
-    ROW( 4,  6,  60,  45), ROW( 9, 19,  58,  47), ROW(18, 10,  55,  40),
-    ROW( 7, 11,  50,  38), ROW( 2, 15,  45,  30), ROW(14,  1,  40,  28),
-    ROW(10, 13,  35,  22), ROW(13,  4,  30,  18), ROW( 5,  9,  28,  10),
-    ROW(15, 12,  25,  12),
-    -- still borrowed (some are overdue)
-    ROW( 6,  4,  25, NULL), ROW( 7,  2,  20, NULL), ROW( 8,  9,  18, NULL),
-    ROW(16,  3,  16, NULL), ROW( 3,  7,  12, NULL), ROW(12,  1,  10, NULL),
-    ROW(14, 10,   8, NULL), ROW( 4, 11,   6, NULL), ROW( 9, 14,   5, NULL),
-    ROW( 7, 11,   4, NULL), ROW(17,  1,   3, NULL), ROW(11,  6,   2, NULL),
-    ROW(18, 13,   1, NULL)
-) AS v (user_id, book_id, borrowed_days_ago, returned_days_ago)
+FROM sample_loans v
 JOIN users u ON u.user_id = v.user_id
 ORDER BY v.borrowed_days_ago DESC;
+
+DROP TEMPORARY TABLE sample_loans;
 
 -- ---------------------------------------------------------------------
 -- book_reviews
@@ -188,15 +194,18 @@ INSERT INTO book_reviews (user_id, book_id, rating, review_text, created_at) VAL
 -- last_login_at (UPDATE with a JOIN). JWTs are stateless and not stored;
 -- users 5, 10, 13, 15 and 20 have never logged in.
 -- ---------------------------------------------------------------------
+CREATE TEMPORARY TABLE sample_logins (user_id INT UNSIGNED NOT NULL, minutes_ago INT NOT NULL);
+INSERT INTO sample_logins (user_id, minutes_ago) VALUES
+    ( 1,    90), ( 2,  1440), ( 3, 30240), ( 4,  8640),
+    ( 6,   600), ( 7,   240), ( 8, 25920), ( 9, 10080),
+    (11,  2880), (12, 14400), (14, 11520), (16, 23040),
+    (17,  4320), (18,  1440), (19,    30);
+
 UPDATE users u
-JOIN (
-    VALUES
-    ROW( 1,    90), ROW( 2,  1440), ROW( 3, 30240), ROW( 4,  8640),
-    ROW( 6,   600), ROW( 7,   240), ROW( 8, 25920), ROW( 9, 10080),
-    ROW(11,  2880), ROW(12, 14400), ROW(14, 11520), ROW(16, 23040),
-    ROW(17,  4320), ROW(18,  1440), ROW(19,    30)
-) AS v (user_id, minutes_ago) ON v.user_id = u.user_id
+JOIN sample_logins v ON v.user_id = u.user_id
 SET u.last_login_at = @now - INTERVAL v.minutes_ago MINUTE;
+
+DROP TEMPORARY TABLE sample_logins;
 
 -- ---------------------------------------------------------------------
 -- pending password resets: SHA-256 hashes computed by the application.

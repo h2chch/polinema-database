@@ -4,7 +4,7 @@
 
 ```sql
 USE ebook_lending;
-SET SQL_SAFE_UPDATES = 0;   -- Workbench only, see lesson 03
+SET SQL_SAFE_UPDATES = 0;   -- see lesson 03
 ```
 
 > [!IMPORTANT]
@@ -275,7 +275,7 @@ ROLLBACK;
 
 ## Step 7 - Indexes and EXPLAIN
 
-An index works like the index at the back of a book: MySQL can jump straight to matching rows instead of reading the whole table. `EXPLAIN` shows how MySQL plans to run a query.
+An index works like the index at the back of a book: MariaDB can jump straight to matching rows instead of reading the whole table. `EXPLAIN` shows how MariaDB plans to run a query.
 
 ```sql
 SHOW INDEX FROM loans;
@@ -303,7 +303,7 @@ EXPLAIN SELECT * FROM loans WHERE due_at < NOW() AND returned_at IS NULL;
 
 **Expected result:** `key = ix_loans_due_returned`.
 
-> With only 56 rows, MySQL may still decide that a full scan is cheaper. That is normal for tiny tables. The plan changes as the table grows.
+> With only 56 rows, MariaDB may still decide that a full scan is cheaper. That is normal for tiny tables. The plan changes as the table grows.
 
 ## Step 8 - Functions on a column disable its index
 
@@ -314,10 +314,10 @@ EXPLAIN SELECT * FROM users WHERE email        = 'andi.saputra@polinema.edu';
 
 **Expected result:** the first is a full scan (`type = ALL`), the second uses the unique index (`type = const`). Because the database collation is case-insensitive, `LOWER()` is not even needed.
 
-`EXPLAIN ANALYZE` (MySQL 8.0.18+) really runs the query and shows actual timings:
+MariaDB's `ANALYZE FORMAT=JSON` runs the query and shows the plan with actual execution statistics:
 
 ```sql
-EXPLAIN ANALYZE
+ANALYZE FORMAT=JSON
 SELECT b.title, COUNT(*)
 FROM loans l
 JOIN books b ON b.book_id = l.book_id

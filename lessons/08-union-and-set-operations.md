@@ -147,7 +147,7 @@ WHERE u.is_active = FALSE
 
 **Expected result:** 9 alerts: 4 overdue loans, 1 fully borrowed book, 3 never-borrowed books and 1 inactive user.
 
-## Step 6 - INTERSECT (MySQL 8.0.31+)
+## Step 6 - INTERSECT
 
 Rows that appear in **both** results.
 
@@ -160,7 +160,7 @@ SELECT l.user_id FROM loans l JOIN books b ON b.book_id = l.book_id WHERE b.lang
 
 **Expected result:** 12 user ids.
 
-## Step 7 - EXCEPT (MySQL 8.0.31+)
+## Step 7 - EXCEPT
 
 Rows in the first result that are **not** in the second.
 
@@ -173,7 +173,7 @@ SELECT user_id FROM book_reviews;
 
 **Expected result:** user ids 2, 5, 6 and 20.
 
-On older MySQL versions, write the same thing with `NOT EXISTS`:
+You can also write the same thing with `NOT EXISTS`:
 
 ```sql
 SELECT DISTINCT l.user_id

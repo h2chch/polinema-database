@@ -1,6 +1,6 @@
 # Lesson 09 - CTEs and window functions
 
-**You will learn:** naming subqueries with `WITH` (CTE), recursive CTEs for trees and calendars, and window functions: `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `NTILE`, `PARTITION BY`, running totals, moving averages, `LAG`/`LEAD` and share of total. All of this needs MySQL 8.0+.
+**You will learn:** naming subqueries with `WITH` (CTE), recursive CTEs for trees and calendars, and window functions: `ROW_NUMBER`, `RANK`, `DENSE_RANK`, `NTILE`, `PARTITION BY`, running totals, moving averages, `LAG`/`LEAD` and share of total. These examples work with MariaDB 10.6+.
 
 ```sql
 USE ebook_lending;

@@ -1,20 +1,26 @@
 # polinema-database
 
-A hands-on MySQL course built around a school **e-book lending system**. It starts with basic `SELECT` statements and builds up to joins, grouping, `UNION`, CTEs, window functions, stored procedures and reporting queries.
+A hands-on MariaDB course built around a school **e-book lending system**. It starts with basic `SELECT` statements and builds up to joins, grouping, `UNION`, CTEs, window functions, stored procedures and reporting queries.
 
 ## Requirements
 
-- MySQL **8.0.19+**. Lesson 08 uses `INTERSECT` and `EXCEPT`, which need **8.0.31+**.
-- A client: the `mysql` CLI, MySQL Workbench, DBeaver or similar.
+- MariaDB Server **10.6 or later**.
+- A client: the `mariadb` CLI, DBeaver or another MariaDB-compatible client.
 
 ## Setup
 
 ```bash
-mysql -u root -p < setup/01-create-schema.sql
-mysql -u root -p < setup/02-insert-sample-data.sql
+mariadb -u root -p
 ```
 
-You can also open both files in Workbench and run them with the lightning icon. Run them again any time you want to reset the data. Sample dates are relative to when you load the data, so "active" and "overdue" loans always show up.
+From the MariaDB prompt, run the scripts in order from the repository folder:
+
+```sql
+SOURCE setup/01-create-schema.sql;
+SOURCE setup/02-insert-sample-data.sql;
+```
+
+The first script drops and recreates `ebook_lending`. Run both again any time you want to reset the data. Sample dates are relative to when you load the data, so "active" and "overdue" loans always show up. See [getting started](lessons/00-getting-started.md) for Docker and GUI instructions.
 
 Every sample user has the password `password`. The stored value is a well-known bcrypt demo hash, so never use it in production.
 
@@ -22,7 +28,7 @@ Every sample user has the password `password`. The stored value is a well-known 
 
 | #   | Lesson                                                                          | Topics                                                                                         |
 | --- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| 00  | [Getting started](lessons/00-getting-started.md)                                | install MySQL, load the sample data, how to run the examples                                   |
+| 00  | [Getting started](lessons/00-getting-started.md)                                | install MariaDB, load the sample data, how to run the examples                                 |
 | 01  | [SELECT basics](lessons/01-select-basics.md)                                    | `SELECT`, `WHERE`, `LIKE`, `IN`, `BETWEEN`, `NULL`, `ORDER BY`, `LIMIT`, `DISTINCT`            |
 | 02  | [Functions and CASE](lessons/02-functions-and-case.md)                          | string, number and date functions, `CASE`, `IF`, `COALESCE`                                    |
 | 03  | [INSERT, UPDATE, DELETE](lessons/03-insert-update-delete.md)                    | `INSERT`, `INSERT ... SELECT`, `UPDATE`, `DELETE`, transactions, constraints                   |
@@ -39,7 +45,7 @@ Each lesson is a step-by-step tutorial: an explanation, the SQL to run, and the 
 
 Tips:
 
-- Run one statement at a time (Workbench: `Ctrl+Enter`). Some statements in lessons 03 and 10 fail **on purpose** to show how constraints and error handling work.
+- Run one statement at a time. Some statements in lessons 03 and 10 fail **on purpose** to show how constraints and error handling work.
 - Changes in lessons 03 and 04 sit inside `START TRANSACTION ... ROLLBACK`, so your data stays the same. Procedure calls in lesson 10 do commit. Re-run the setup scripts to reset.
 
 ## The system

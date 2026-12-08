@@ -1,6 +1,6 @@
 -- =====================================================================
 -- E-Book Lending System (school edition) - SCHEMA
--- Target: MySQL 8.0.19+ (8.0.31+ for INTERSECT / EXCEPT in lesson 07)
+-- Target: MariaDB 10.6+
 --
 -- WARNING: this script drops and recreates the database `ebook_lending`.
 -- Run it, then run 02-insert-sample-data.sql.
@@ -9,7 +9,7 @@
 DROP DATABASE IF EXISTS ebook_lending;
 CREATE DATABASE ebook_lending
     CHARACTER SET utf8mb4
-    COLLATE utf8mb4_0900_ai_ci;   -- case-insensitive: 'Andi@X' = 'andi@x'
+    COLLATE utf8mb4_unicode_ci;   -- case-insensitive: 'Andi@X' = 'andi@x'
 
 USE ebook_lending;
 

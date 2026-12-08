@@ -74,7 +74,7 @@ ORDER BY times_borrowed DESC, b.title;
 **Expected result:** _Laskar Pelangi_ first with 7, then _Belajar Python untuk Pemula_ and _Learning SQL_ with 6.
 
 > [!NOTE]
-> Every column in `SELECT` must either be in `GROUP BY` or be inside an aggregate function. Otherwise MySQL returns error 1055 (`ONLY_FULL_GROUP_BY`).
+> For predictable results, put every non-aggregated selected column in `GROUP BY`. With `ONLY_FULL_GROUP_BY` enabled, MariaDB rejects queries that do not follow this rule; it is not enabled by default.
 
 Group by several columns:
 
@@ -100,7 +100,7 @@ ORDER BY loan_month;
 
 ## Step 3 - HAVING filters groups
 
-The order in which MySQL logically processes a query:
+The order in which MariaDB logically processes a query:
 
 ```mermaid
 flowchart LR
@@ -136,7 +136,7 @@ ORDER BY loans DESC;
 
 ## Step 4 - Conditional aggregation (pivot)
 
-In MySQL a comparison returns 1 (true) or 0 (false), so `SUM(condition)` counts the rows where the condition is true.
+In MariaDB a comparison returns 1 (true) or 0 (false), so `SUM(condition)` counts the rows where the condition is true.
 
 ```sql
 SELECT u.full_name,

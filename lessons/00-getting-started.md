@@ -1,16 +1,18 @@
 # Lesson 00 - Getting started
 
-In this lesson you install a MySQL client, create the `ebook_lending` database, load the sample data and learn how to run the examples in the rest of the course.
+In this lesson you install MariaDB and a client, create the `ebook_lending` database, load the sample data and learn how to run the examples in the rest of the course.
 
-## Step 1 - Install MySQL 8
+## Step 1 - Install MariaDB
 
 Pick one option:
 
-| Option                    | How                                                                                                                                     |
-| ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
-| MySQL Installer (Windows) | Download _MySQL Installer_ from the MySQL website and choose **Server** + **Workbench**. Write down the `root` password you set.        |
-| Docker                    | `docker run --name mysql-course -e MYSQL_ROOT_PASSWORD=<your-password> -p 3306:3306 -d mysql:8.4`                                       |
-| XAMPP / Laragon           | Their bundled MariaDB is **not** fully compatible (no `VALUES ROW(...)`, different `EXCEPT` support). Use real MySQL 8 for this course. |
+| Option                   | How                                                                                                                                     |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| MariaDB Server (Windows) | Download and install MariaDB Server from the MariaDB website. Include the command-line client and remember the `root` password you set. |
+| Docker                   | `docker run --name mariadb-course -e MARIADB_ROOT_PASSWORD=change-this-password -p 3306:3306 -d mariadb:10.11`                          |
+| XAMPP / Laragon          | Use the bundled MariaDB server and client if the server version is 10.6 or later.                                                       |
+
+Replace `change-this-password` with a password used only for this local course. The command can be visible in shell history and container configuration, so do not use a production password. If port 3306 is already in use, use another host port, such as `-p 3307:3306`.
 
 Check the version once you are connected:
 
@@ -18,37 +20,38 @@ Check the version once you are connected:
 SELECT VERSION();
 ```
 
-You need **8.0.19 or later** (8.0.31+ for `INTERSECT`/`EXCEPT` in lesson 08).
+You need **MariaDB 10.6 or later**.
 
 ## Step 2 - Connect
 
-**MySQL CLI**
+**MariaDB CLI**
 
 ```bash
-mysql -u root -p
+mariadb -u root -p
 ```
 
-With Docker: `docker exec -it mysql-course mysql -u root -p`
+With Docker: `docker exec -it mariadb-course mariadb -u root -p`
 
-**MySQL Workbench**: _Database > Connect to Database_, host `127.0.0.1`, port `3306`, user `root`.
+**DBeaver**: create a MariaDB connection to host `127.0.0.1`, port `3306` (or your chosen Docker host port), user `root`.
 
 ## Step 3 - Create the database and load the sample data
 
-From a terminal in the repository folder:
+Connect with the MariaDB CLI from the repository folder, then run:
+
+```sql
+SOURCE setup/01-create-schema.sql;
+SOURCE setup/02-insert-sample-data.sql;
+```
+
+With Docker, first copy the files from the repository folder into the container:
 
 ```bash
-mysql -u root -p < setup/01-create-schema.sql
-mysql -u root -p < setup/02-insert-sample-data.sql
+docker cp setup/01-create-schema.sql mariadb-course:/tmp/01-create-schema.sql
+docker cp setup/02-insert-sample-data.sql mariadb-course:/tmp/02-insert-sample-data.sql
+docker exec -it mariadb-course mariadb -u root -p
 ```
 
-With Docker, pipe the files in:
-
-```powershell
-Get-Content setup/01-create-schema.sql      | docker exec -i mysql-course mysql -u root -p<your-password>
-Get-Content setup/02-insert-sample-data.sql | docker exec -i mysql-course mysql -u root -p<your-password>
-```
-
-In Workbench: _File > Open SQL Script_, open each file in order and click the lightning icon (**Execute all**).
+At the container's MariaDB prompt, run `SOURCE /tmp/01-create-schema.sql;` and then `SOURCE /tmp/02-insert-sample-data.sql;`. In a GUI client, open and execute each script in order.
 
 > [!WARNING]
 > `01-create-schema.sql` **drops** the `ebook_lending` database first. Run both scripts again any time you want to reset all data.
@@ -79,16 +82,16 @@ Every lesson is a sequence of numbered steps with one or more SQL blocks.
    ```
 2. Copy a block into your client and run it.
    - **CLI**: paste and press Enter. A statement runs when it reaches `;`.
-   - **Workbench**: put the cursor in a statement and press `Ctrl+Enter` (current statement) or select several lines and press `Ctrl+Shift+Enter` (selection).
+   - **GUI**: use the client's commands to run the current statement or selected SQL.
 3. Compare your output with the **Expected result** note under the block.
 4. Try the **Practice** questions before opening the hidden solutions.
 
 Conventions used in the lessons:
 
-- `-- comment` lines in SQL are explanations and are ignored by MySQL.
+- `-- comment` lines in SQL are explanations and are ignored by MariaDB.
 - Blocks wrapped in `START TRANSACTION; ... ROLLBACK;` change data only temporarily. Run the **whole block** in one go; the `ROLLBACK` undoes everything. Replace `ROLLBACK` with `COMMIT` if you really want to keep the change.
 - Blocks marked **fails on purpose** show an error message. That is the expected outcome.
-- MySQL Workbench's _safe update mode_ rejects some `UPDATE`/`DELETE` examples (error 1175). Run `SET SQL_SAFE_UPDATES = 0;` once per session to allow them.
+- MariaDB's optional `SQL_SAFE_UPDATES` mode rejects some `UPDATE`/`DELETE` examples. Lesson 03 explains how to set it for the session.
 - Sample dates are relative to the moment you loaded the data, so dates in your output differ from your classmates', but counts stay the same as long as you load the data on the same day you query it.
 
 ## Step 6 - Get to know the data

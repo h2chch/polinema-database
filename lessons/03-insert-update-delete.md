@@ -10,7 +10,7 @@ USE ebook_lending;
 > Every example runs inside `START TRANSACTION; ... ROLLBACK;`. Run each block **as a whole** (select all lines, `Ctrl+Shift+Enter` in Workbench, or paste the whole block in the CLI). The `ROLLBACK` undoes the change, so your sample data stays the same for the next lessons.
 
 > [!NOTE]
-> MySQL Workbench enables _safe update mode_ by default, which rejects `UPDATE`/`DELETE` statements whose `WHERE` does not use a key column (error 1175). Steps 1-4 turn it off for the session; Step 5 turns it back on and shows why you want it for deletes.
+> MariaDB's optional _safe update mode_ rejects `UPDATE`/`DELETE` statements whose `WHERE` does not use a key column. Steps 1-4 turn it off for the session; Step 5 turns it on and shows how it protects deletes.
 >
 > ```sql
 > SET SQL_SAFE_UPDATES = 0;
@@ -161,7 +161,7 @@ DELETE FROM loans
 WHERE borrowed_at < NOW() - INTERVAL 171 DAY;
 ```
 
-**Expected:** `Error 1175: You are using safe update mode and you tried to update a table without a WHERE that uses a KEY column.` Nothing was deleted.
+**Expected:** an error saying safe update mode requires a key column in the `WHERE` clause. Nothing was deleted.
 
 ### 5c - Step 1: find the primary keys
 
@@ -229,7 +229,7 @@ INSERT INTO users (role_id, email, password_hash, full_name)
 VALUES (3, 'andi.saputra@polinema.edu', 'x', 'Fake Andi');
 ```
 
-**Expected:** `Error 1062: Duplicate entry ... for key 'users.uq_users_email'`
+**Expected:** `Error 1062: Duplicate entry ... for key 'uq_users_email'`
 
 ```sql
 -- FOREIGN KEY: role 9 does not exist
@@ -244,7 +244,7 @@ VALUES (9, 'someone@polinema.edu', 'x', 'Someone');
 INSERT INTO book_reviews (user_id, book_id, rating) VALUES (19, 5, 6);
 ```
 
-**Expected:** `Error 3819: Check constraint 'chk_book_reviews_rating' is violated.`
+**Expected:** `Error 4025: CONSTRAINT 'chk_book_reviews_rating' failed`.
 
 ```sql
 -- FOREIGN KEY: the book still has loans
